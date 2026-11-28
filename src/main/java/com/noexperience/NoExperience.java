@@ -7,7 +7,9 @@ import net.minecraftforge.fml.common.Mod;
  *
  * <p>All behaviour lives in the event subscriber classes:
  * {@link ExperienceLock} (both sides, gameplay) and
- * {@link com.noexperience.client.ClientExperienceHud} (client, HUD).
+ * {@link com.noexperience.client.ClientExperienceHud} (client, HUD); the anvil and enchanting
+ * table options live in {@link NoExperienceConfig} and their mixins in
+ * {@code com.noexperience.mixin}.
  */
 @Mod(NoExperience.MOD_ID)
 public final class NoExperience {
@@ -15,6 +17,6 @@ public final class NoExperience {
     public static final String MOD_ID = "no_experience";
 
     public NoExperience() {
-        // No mod-bus setup needed: every handler is registered through @Mod.EventBusSubscriber.
+        NoExperienceConfig.register();
     }
 }

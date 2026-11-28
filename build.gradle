@@ -1,9 +1,23 @@
+// MixinGradle generates the production (SRG) refmap for the mixins and writes the
+// MixinConfigs manifest entry that Forge uses to load no_experience.mixins.json.
+buildscript {
+    repositories {
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
+    }
+}
+
 plugins {
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
+
+apply plugin: 'org.spongepowered.mixin'
 
 version = mod_version
 group = mod_group_id
@@ -29,6 +43,9 @@ minecraft {
 
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'info'
+            // Dev classes already use the Mojang names written in the mixins; the generated
+            // refmap only exists so the reobfuscated production jar can find the SRG names.
+            property 'mixin.env.disableRefMap', 'true'
 
             mods {
                 "${mod_id}" {
@@ -65,6 +82,13 @@ repositories {
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    // Generates no_experience.refmap.json so the mixin targets resolve after reobfuscation.
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+mixin {
+    add sourceSets.main, 'no_experience.refmap.json'
+    config 'no_experience.mixins.json'
 }
 
 // Expands the ${...} placeholders in the mod metadata so the version lives in one place.

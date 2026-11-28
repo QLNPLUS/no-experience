@@ -1,5 +1,14 @@
 # 更新日志
 
+## 未发布
+
+新增两个可配置项（配置文件 `config/no_experience-common.toml`，默认都开启）：
+
+- `anvil_without_experience`：铁砧不再要求、也不消耗经验等级，并取消「过于昂贵」限制；修理材料与铁砧本身的损耗照旧。
+- `enchanting_table_without_experience`：附魔台不再要求、也不消耗经验等级；青金石照旧需要并被消耗。
+
+改成 `false` 即恢复对应方块的原版经验要求。经验本身（掉落、获取、显示）仍然不可配置。
+
 ## 1.0.0
 
 首个版本，同时支持 Forge 1.20.1、NeoForge 1.21.1 与 NeoForge 26.1.2。
