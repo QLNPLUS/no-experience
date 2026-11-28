@@ -37,16 +37,25 @@
 
 只装客户端也能隐藏经验条，但服务端的掉落与经验获取不会被拦截；只装服务端则经验条依然会画出来。想要完整效果，两边都要装。
 
+## 配置
+
+首次启动后生成 `config/no_experience-common.toml`。经验本身（掉落、获取、显示）不可配置，只有下面两个"经验消费出口"可以单独关掉，它们都默认开启：
+
+| 选项 | 默认 | 说明 |
+|---|---|---|
+| `anvil_without_experience` | `true` | 铁砧不要求等级、不消耗等级，也没有"过于昂贵"限制；修理材料与铁砧损耗照旧 |
+| `enchanting_table_without_experience` | `true` | 附魔台不要求等级、不消耗等级；青金石照旧需要并被消耗 |
+
 ## 已知影响（开服前请先读）
 
-- **附魔台与铁砧无法使用。** 它们要消耗经验等级，而等级永远是 0。这是「经验锁死」的必然结果，不是 bug。
+- **附魔台与铁砧默认仍然可用。** 上面的两个选项让它们跳过经验要求；把选项关掉，它们就会像原版一样要求等级，而等级永远是 0，也就是无法使用。
 - **经验修补（Mending）失效。** 世界里没有经验球可用。
 - **依赖经验的模组会受影响。** 任何以经验为货币、为升级条件、或需要消耗等级的模组，都需要自行调整。
 - **刷怪塔不再产出经验。** 掉落物照常，只是没有经验球。
 
 ## 设计取舍
 
-经验被彻底移除，而不是「减少」或「可配置」——这是刻意的：一个可以随时打开的经验开关会让服务器经济失去意义。模组不提供配置文件，行为在所有玩家之间完全一致。
+经验本身被彻底移除，而不是「减少」或「可配置」——这是刻意的：一个可以随时打开的经验开关会让服务器经济失去意义。可配置的只有铁砧与附魔台这两个「经验消费出口」：它们不是经验来源，关掉只是让方块回到原版要求，不会让任何人重新获得经验。
 
 ## 许可与整合包
 
@@ -98,16 +107,25 @@ Pick the file matching **both** your loader and your Minecraft version.
 
 Client-only hides the experience bar but does not stop XP from dropping or being gained. Server-only locks experience but still draws the bar.
 
+## Configuration
+
+The first launch creates `config/no_experience-common.toml`. Experience itself (drops, gains, display) is not configurable; only these two places that *spend* experience can be switched off. Both are enabled by default:
+
+| Option | Default | Meaning |
+|---|---|---|
+| `anvil_without_experience` | `true` | Anvils require no levels, consume no levels, and have no "Too Expensive" limit; repair materials and anvil damage are unchanged |
+| `enchanting_table_without_experience` | `true` | Enchanting tables require no levels and consume no levels; lapis lazuli is still required and consumed |
+
 ## Known effects
 
-- **Enchanting tables and anvils stop working.** They consume experience levels, and levels are always 0. This is a direct consequence of locking XP, not a bug.
+- **Enchanting tables and anvils keep working by default.** The two options above skip their level requirements; switch them off and both return to the vanilla requirement — which no player can meet, because levels are always 0.
 - **Mending does nothing.** There are no XP orbs to repair with.
 - **Mods that depend on experience are affected.** Anything using XP as currency, as a levelling requirement, or as a level cost needs its own adjustment.
 - **Mob farms no longer produce XP.** Drops are unchanged; only the orbs are gone.
 
 ## Design notes
 
-Experience is removed, not reduced or made configurable. That is deliberate: a toggleable XP switch would defeat the point on a server. There is no config file, and behaviour is identical for every player.
+Experience is removed, not reduced or made configurable. That is deliberate: a toggleable XP switch would defeat the point on a server. The only configurable pieces are the two experience *sinks* (anvil and enchanting table): switching them off merely restores the vanilla requirement and never lets anyone gain experience.
 
 ## License and modpacks
 

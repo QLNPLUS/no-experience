@@ -1,0 +1,17 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "com.noexperience.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [
+        "AnvilMenuMixin",
+        "EnchantmentMenuMixin",
+        "PlayerMixin"
+    ],
+    "client": [
+        "EnchantmentScreenMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}
