@@ -1,6 +1,6 @@
 # 更新日志
 
-## 未发布
+## 1.1.0
 
 新增两个可配置项（配置文件 `config/no_experience-common.toml`，默认都开启）：
 
